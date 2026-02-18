@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jump Game</title>
+<style>
+#game {
+width: 400px;
+height: 200px;
+border: 2px solid white;
+background: black;
+position: relative;
+overflow: hidden;
+}
+#player {
+width: 20px;
+height: 20px;
+background: red;
+position: absolute;
+bottom: 0;
+}
+#obstacle {
+width: 20px;
+height: 20px;
+background: lime;
+position: absolute;
+bottom: 0;
+right: -20px;
+animation: move 2s infinite linear;
+}
+@keyframes move {
+from { right: -20px; }
+to { right: 400px; }
+}
+.jump {
+animation: jump 0.5s;
+}
+@keyframes jump {
+0%{ bottom:0; }
+50%{ bottom:80px; }
+100%{ bottom:0; }
+}
+</style>
+</head>
+<body style="background:#222; text-align:center;">
+
+<h2 style="color:white;">Press Space to Jump</h2>
+
+<div id="game">
+<div id="player"></div>
+<div id="obstacle"></div>
+</div>
+
+<script>
+let player = document.getElementById("player");
+
+document.addEventListener("keydown", function(e){
+if(e.code === "Space"){
+player.classList.add("jump");
+setTimeout(()=>player.classList.remove("jump"),500);
+}
+});
+</script>
+
+</body>
+</html>
